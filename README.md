@@ -15,6 +15,7 @@ menu grouping, eyebrow labels, share-button labels and the "Load More" control.
 | `assets/site.css` | All styles, scoped under `.rx-home` so a theme cannot bleed in. |
 | `assets/site.js` | Navigation panels, mobile drawer, search, accordion, product thumbnails, LED slider, Load More, lightbox, click-to-play video, scroll reveal. Vanilla JS. |
 | `assets/favicon.ico` | Favicon (same as the live site). |
+| `wordpress/front-page.php` | Standalone WordPress front-page template converted from `index.html`. |
 | `wordpress/page-rentexhibits-site.php` | One page template that prints `bodies/<current URL>.html` — route A. |
 | `wordpress/media-to-upload/ABCKids26_0004a.jpg` | The one new photo (contact band in the footer). Upload to the media library first. |
 | `build-report.json` | Machine-readable list: every page with its live path, file, body fragment, template and whether its CTA was folded into the footer band. |
@@ -64,7 +65,17 @@ replace it with the URL the media library gives you (one occurrence per page, in
 
 The template resolves the body file from the request path, so permalinks must stay as they are (they are — every file is named after the live URL).
 
-The PHP template has not been executed on a WordPress install as part of this export (no PHP available here); review it on staging first.
+### Dedicated homepage template
+
+For a standalone homepage instead of the shared body-file template, copy
+`wordpress/front-page.php` to the active (child) theme root and copy `assets/` to
+`<theme>/rentexhibits-site/assets/`. WordPress automatically uses `front-page.php`
+for the site's front page; no page-template assignment is needed. The template
+contains the homepage markup from `index.html`, uses `wp_head()` and `wp_footer()`,
+and keeps title and SEO metadata under WordPress/SEO-plugin control. Other pages can
+continue using `page-rentexhibits-site.php`.
+
+The PHP templates pass `php -l` but have not been run on a WordPress install as part of this export; review them on staging first.
 
 ## Route B — Elementor HTML widget / Custom HTML block (no theme files)
 
